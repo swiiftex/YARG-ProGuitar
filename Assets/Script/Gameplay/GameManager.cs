@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
@@ -769,6 +769,12 @@ namespace YARG.Gameplay
                 var results = ReplayAnalyzer.AnalyzeReplay(Chart, replayInfo, ReplayData);
                 foreach (var result in results)
                 {
+                    // Display-only tracks (pro guitar) are auto-played and never count towards the band
+                    if (result.Frame.Profile.GameMode == YARG.Core.GameMode.ProGuitar)
+                    {
+                        continue;
+                    }
+
                     humanBandScore += result.ResultStats.TotalScore + result.ResultStats.BandBonusScore;
                 }
                 var humanStarScoreCutoffs = EngineManager.GetStarScoreCutoffs(starScoreCutoffsList);
@@ -791,6 +797,11 @@ namespace YARG.Gameplay
                 // No bots, use live scores directly
                 foreach (var player in ActivePlayers)
                 {
+                    if (ScoreContainer.IsDisplayOnly(player.Player))
+                    {
+                        continue;
+                    }
+
                     humanBandScore += player.Score + player.BaseStats.BandBonusScore;
                 }
                 humanBandStars = EngineManager.Stars;

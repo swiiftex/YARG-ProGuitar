@@ -106,9 +106,18 @@ namespace YARG.Scores
             }
         }
 
+        /// <summary>
+        /// Whether a player is only following along (their track is auto-played) and therefore
+        /// contributes nothing to scores, in either direction.
+        /// </summary>
+        public static bool IsDisplayOnly(YargPlayer player) =>
+            player.Profile.GameMode == GameMode.ProGuitar;
+
         public static bool IsBandScoreValid(float songSpeed, IEnumerable<YargPlayer> players)
         {
-            var activePlayers = players.Where(player => !player.SittingOut && player.IsActive).ToList();
+            var activePlayers = players
+                .Where(player => !player.SittingOut && player.IsActive && !IsDisplayOnly(player))
+                .ToList();
             var humanPlayers = activePlayers.Where(player => !player.Profile.IsBot).ToList();
 
             return humanPlayers.Count > 0 &&
@@ -117,7 +126,7 @@ namespace YARG.Scores
         }
 
         public static bool IsSoloScoreValid(float songSpeed, YargPlayer player) =>
-            songSpeed >= 1.0f && !player.Profile.IsBot && player.IsScoreValid;
+            songSpeed >= 1.0f && !player.Profile.IsBot && !IsDisplayOnly(player) && player.IsScoreValid;
 
         public static void RecordScore(GameRecord gameRecord, List<PlayerScoreRecord> playerEntries)
         {

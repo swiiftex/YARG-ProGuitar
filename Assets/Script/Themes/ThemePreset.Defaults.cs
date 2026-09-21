@@ -17,7 +17,8 @@ namespace YARG.Themes
                 VisualStyle.FourLaneDrums,
                 VisualStyle.FiveLaneDrums,
                 VisualStyle.FiveLaneKeys,
-                VisualStyle.ProKeys
+                VisualStyle.ProKeys,
+                VisualStyle.ProGuitar // Pro guitar draws its own notes, so no themed models are needed
             },
             PreferredColorProfile = ColorProfile.Default.Id,
             PreferredCameraPreset = CameraPreset.Default.Id

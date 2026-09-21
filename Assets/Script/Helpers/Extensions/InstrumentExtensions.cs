@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using YARG.Core;
 using YARG.Core.Chart;
@@ -89,7 +89,9 @@ namespace YARG.Helpers.Extensions
                 Instrument.EliteDrums => "eliteDrums",
 
                 Instrument.ProGuitar_17Fret => "realGuitar",
+                Instrument.ProGuitar_22Fret => "realGuitar",
                 Instrument.ProBass_17Fret   => "realBass",
+                Instrument.ProBass_22Fret   => "realBass",
                 Instrument.ProKeys          => "realKeys",
 
                 Instrument.Vocals  => "vocals",

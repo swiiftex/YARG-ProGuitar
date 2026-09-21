@@ -31,6 +31,8 @@ namespace YARG.Menu.MusicLibrary
 
         [SerializeField]
         private TextMeshProUGUI _intensityNumber;
+        [SerializeField]
+        private TextMeshProUGUI _subtitle;
 
         [SerializeField]
         private Sprite _selectionBackdropSprite;
@@ -63,8 +65,28 @@ namespace YARG.Menu.MusicLibrary
             _songSearchingField = FindFirstObjectByType<SongSearchingField>();
         }
 
+        /// <summary>
+        /// Small caption under the ring, for example the tuning of a pro guitar part. Null hides it.
+        /// </summary>
+        public void SetSubtitle(string text)
+        {
+            if (_subtitle == null)
+            {
+                return;
+            }
+
+            bool show = !string.IsNullOrEmpty(text);
+            _subtitle.gameObject.SetActive(show);
+            if (show)
+            {
+                _subtitle.text = text;
+            }
+        }
+
         public void SetInfo(string assetName, Instrument instrument, PartValues values)
         {
+            SetSubtitle(null);
+
             // Set instrument icon
             var icon = GetIcon(assetName);
             _instrumentIcon.sprite = icon;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Text;
@@ -372,6 +372,7 @@ namespace YARG.Gameplay
                 DrumsPlayer => "Drums",
                 VocalsPlayer => "Vocals",
                 ProKeysPlayer => "Pro Keys",
+                ProGuitarPlayer => "Pro Guitar",
 
                 _ => "Unhandled"
             };

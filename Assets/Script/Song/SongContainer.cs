@@ -1,4 +1,4 @@
-using Cysharp.Threading.Tasks;
+﻿using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,6 +39,7 @@ namespace YARG.Song
         Stars,
         Percentage,
         Score,
+        ProGuitarTuning,
         Playable,
         Random,
 
@@ -110,6 +111,7 @@ namespace YARG.Song
         private static SongCategory[] _sortDatesAdded = Array.Empty<SongCategory>();
         private static Dictionary<Instrument, SongCategory[]> _sortInstruments = new();
         private static SongCategory[] _sortAggregateDrums = Array.Empty<SongCategory>();
+        private static SongCategory[] _sortProGuitarTunings = Array.Empty<SongCategory>();
 
         private static SongCategory[] _playables = null;
         private static SongCategory[] _sortStars = Array.Empty<SongCategory>();
@@ -289,6 +291,7 @@ namespace YARG.Song
                     SortAttribute.Percentage   => GetPercentage(),
                     SortAttribute.Score        => GetScore(),
                     SortAttribute.Random       => GetRandomSort(),
+                    SortAttribute.ProGuitarTuning => _sortProGuitarTunings,
 
                     SortAttribute.FiveFretGuitar => _sortInstruments[Instrument.FiveFretGuitar],
                     SortAttribute.FiveFretBass   => _sortInstruments[Instrument.FiveFretBass],
@@ -936,6 +939,66 @@ namespace YARG.Song
             context.SetLoadingText(phrase, subText);
         }
 
+        /// <summary>
+        /// Groups songs by the tuning of their pro guitar part (falling back to the pro bass part),
+        /// standard tunings first, with songs that have no pro part collected at the end.
+        /// </summary>
+        private static SongCategory[] GetProGuitarTuningSort()
+        {
+            var groups = new Dictionary<string, (int SortKey, List<SongEntry> Songs)>();
+            var noPart = new List<SongEntry>();
+
+            foreach (var song in _songs)
+            {
+                int[] tuning;
+                string name;
+                if (song.HasProGuitarPart)
+                {
+                    tuning = song.ProGuitarTuning;
+                    name = song.ProGuitarTuningName;
+                }
+                else if (song.HasProBassPart)
+                {
+                    tuning = song.ProBassTuning;
+                    name = song.ProBassTuningName;
+                }
+                else
+                {
+                    noPart.Add(song);
+                    continue;
+                }
+
+                if (!groups.TryGetValue(name, out var group))
+                {
+                    group = (ProGuitarTunings.GetSortKey(tuning), new List<SongEntry>());
+                    groups.Add(name, group);
+                }
+
+                group.Songs.Add(song);
+            }
+
+            var ordered = groups
+                .OrderBy(pair => pair.Value.SortKey)
+                .ThenBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            var categories = new SongCategory[ordered.Count + (noPart.Count > 0 ? 1 : 0)];
+            int index = 0;
+            foreach (var pair in ordered)
+            {
+                pair.Value.Songs.Sort(SongEntrySorting.MetadataComparer.Instance);
+                categories[index++] = new SongCategory(pair.Key, pair.Value.Songs.ToArray(), pair.Key);
+            }
+
+            if (noPart.Count > 0)
+            {
+                noPart.Sort(SongEntrySorting.MetadataComparer.Instance);
+                categories[index] = new SongCategory(ProGuitarTunings.NONE_NAME, noPart.ToArray(), ProGuitarTunings.NONE_NAME, collapsed: true);
+            }
+
+            return categories;
+        }
+
         private static void FillContainers()
         {
             InvalidateStarsCache();
@@ -963,6 +1026,8 @@ namespace YARG.Song
                     _sortDatesAdded[index++] = new(node.Key.ToLongDateString(), node.Value.ToArray(), node.Key.ToString("y"));
                 }
             }
+
+            _sortProGuitarTunings = GetProGuitarTuningSort();
 
             _sortInstruments.Clear();
             foreach (var instrument in _sortedSongs.Instruments)

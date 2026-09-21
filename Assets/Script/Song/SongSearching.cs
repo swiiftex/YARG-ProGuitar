@@ -218,6 +218,11 @@ namespace YARG.Song
                     attribute = SortAttribute.Folder;
                     argument = argument[7..];
                 }
+                else if (argument.StartsWith("tuning:"))
+                {
+                    attribute = SortAttribute.ProGuitarTuning;
+                    argument = argument[7..];
+                }
                 else if (argument.StartsWith("name:"))
                 {
                     attribute = SortAttribute.Name;
@@ -325,6 +330,7 @@ namespace YARG.Song
                     SortAttribute.Charter => entry => IsAboveFuzzyThreshold(entry.Charter.SearchStr, filter.Argument),
                     SortAttribute.Folder => entry => MatchesAnyPlaylist(entry, filter.Argument, true),
                     SortAttribute.Source => entry => IsAboveFuzzyThreshold(entry.Source.SearchStr, filter.Argument),
+                    SortAttribute.ProGuitarTuning => entry => MatchesTuning(entry, filter.Argument, true),
                     _ => throw new Exception("Unhandled seacrh filter")
                 },
                 SearchMode.Exact => filter.Attribute switch
@@ -338,10 +344,24 @@ namespace YARG.Song
                     SortAttribute.Charter => entry => entry.Charter.SearchStr == filter.Argument,
                     SortAttribute.Folder => entry => MatchesAnyPlaylist(entry, filter.Argument, false),
                     SortAttribute.Source => entry => entry.Source.SearchStr == filter.Argument,
+                    SortAttribute.ProGuitarTuning => entry => MatchesTuning(entry, filter.Argument, false),
                     _ => throw new Exception("Unhandled seacrh filter")
                 },
                 _ => throw new Exception("Unused Mode type"),
             };
+        }
+
+        private static bool MatchesTuning(SongEntry entry, string argument, bool fuzzy)
+        {
+            static bool Matches(string name, string argument, bool fuzzy)
+            {
+                name = name.ToLowerInvariant();
+                return fuzzy ? name.Contains(argument) : name == argument;
+            }
+
+            argument = argument.ToLowerInvariant();
+            return (entry.HasProGuitarPart && Matches(entry.ProGuitarTuningName, argument, fuzzy)) ||
+                (entry.HasProBassPart && Matches(entry.ProBassTuningName, argument, fuzzy));
         }
 
         private static bool MatchesAnyPlaylist(SongEntry entry, string playlistArgument, bool fuzzy)

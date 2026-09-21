@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -445,6 +445,7 @@ namespace YARG.Menu.MusicLibrary
                     instrument = Instrument.ProGuitar_22Fret;
                 }
                 _difficultyRings[5].SetInfo("realGuitar", instrument, values);
+                _difficultyRings[5].SetSubtitle(entry.ProGuitarTuningName);
             }
             else
             {
@@ -462,6 +463,7 @@ namespace YARG.Menu.MusicLibrary
                     instrument = Instrument.ProBass_22Fret;
                 }
                 _difficultyRings[6].SetInfo("realBass", instrument, values);
+                _difficultyRings[6].SetSubtitle(entry.ProBassTuningName);
             }
             else
             {

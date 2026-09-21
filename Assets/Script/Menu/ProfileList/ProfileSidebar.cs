@@ -34,7 +34,8 @@ namespace YARG.Menu.ProfileList
             GameMode.FourLaneDrums,
             GameMode.FiveLaneDrums,
             GameMode.Vocals,
-            GameMode.ProKeys
+            GameMode.ProKeys,
+            GameMode.ProGuitar
         };
 
         private static readonly StarPowerActivationType[] _starPowerActivationTypes =
@@ -76,6 +77,8 @@ namespace YARG.Menu.ProfileList
         private Toggle _leftyFlipToggle;
         [SerializeField]
         private Toggle _rangeDisabledToggle;
+        [SerializeField]
+        private Toggle _proGuitarFlippedTabToggle;
         [SerializeField]
         private TMP_Dropdown _openLaneDisplayTypeDropdown;
         [SerializeField]
@@ -248,6 +251,7 @@ namespace YARG.Menu.ProfileList
             _inputCalibrationField.text = _profile.InputCalibrationMilliseconds.ToString();
             _leftyFlipToggle.isOn = profile.LeftyFlip;
             _rangeDisabledToggle.isOn = profile.RangeEnabled;
+            _proGuitarFlippedTabToggle.isOn = profile.ProGuitarFlippedTab;
             _openLaneDisplayTypeDropdown.value = _openLaneDisplayTypesByIndex.IndexOf(profile.OpenLaneDisplayType);
             _useCymbalModelsToggle.isOn = profile.UseCymbalModels;
 
@@ -438,6 +442,11 @@ namespace YARG.Menu.ProfileList
         public void ChangeRangeDisabled()
         {
             _profile.RangeEnabled = _rangeDisabledToggle.isOn;
+        }
+
+        public void ChangeProGuitarFlippedTab()
+        {
+            _profile.ProGuitarFlippedTab = _proGuitarFlippedTabToggle.isOn;
         }
 
         public void ChangeUseCymbalModels()

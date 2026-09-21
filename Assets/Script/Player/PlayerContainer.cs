@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -935,6 +935,11 @@ namespace YARG.Player
             {
                 gameMode = GameMode.ProKeys;
                 profileName = "New Keys Profile";
+            }
+            else if (device is ProGuitar)
+            {
+                gameMode = GameMode.ProGuitar;
+                profileName = "New Pro Guitar Profile";
             }
             else
             {

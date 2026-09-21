@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using YARG.Assets.Script.Helpers;
@@ -94,6 +94,11 @@ namespace YARG.Helpers.Extensions
                 {
                     (ProfileSettingStrings.RANGE_DISABLE, "5-LANE RANGE SHIFT MARKERS"),
                     (ProfileSettingStrings.OPEN_LANE_DISPLAY_TYPE, "DEDICATED OPEN NOTE LANE"),
+                },
+                GameMode.ProGuitar => new()
+                {
+                    (ProfileSettingStrings.LEFTY_FLIP, null),
+                    (ProfileSettingStrings.PRO_GUITAR_FLIPPED_TAB, "FLIPPED TAB (LOW E ON TOP)"),
                 },
                 _ => new()
             };

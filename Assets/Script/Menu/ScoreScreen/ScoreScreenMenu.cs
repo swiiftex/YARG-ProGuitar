@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -239,6 +239,13 @@ namespace YARG.Menu.ScoreScreen
                     {
                         card = Instantiate(_vocalsCardPrefab, _cardContainer);
                         ((ScoreCard<VocalsStats>)card).Initialize(score.IsHighScore, score.Player, score.Stats as VocalsStats, score.IsReplay);
+                        break;
+                    }
+                    case GameMode.ProGuitar:
+                    {
+                        // Pro guitar shares the guitar stats type
+                        card = Instantiate(_guitarCardPrefab, _cardContainer);
+                        ((ScoreCard<GuitarStats>)card).Initialize(score.IsHighScore, score.Player, score.Stats as GuitarStats, score.IsReplay);
                         break;
                     }
                     case GameMode.ProKeys:
